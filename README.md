@@ -1,5 +1,6 @@
 # CloudKube EKS Terraform Pipeline
 
+[![Pipeline](https://github.com/eneiasbrumjr/cloudkube-eks-terraform-pipeline-enb/actions/workflows/terraform-eks-pipeline.yml/badge.svg?branch=main)](https://github.com/eneiasbrumjr/cloudkube-eks-terraform-pipeline-enb/actions/workflows/terraform-eks-pipeline.yml)
 [![Terraform](https://img.shields.io/badge/Terraform-1.11%2B-623CE4?logo=terraform)](https://developer.hashicorp.com/terraform)
 [![AWS](https://img.shields.io/badge/AWS-EKS-FF9900?logo=amazon-aws)](https://aws.amazon.com/eks/)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
