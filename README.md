@@ -1,6 +1,6 @@
 # CloudKube EKS Terraform Pipeline
 
-[![Pipeline](https://github.com/eneiasbrumjr/cloudkube-eks-terraform-pipeline-enb/actions/workflows/terraform-eks-pipeline.yml/badge.svg?branch=main)](https://github.com/eneiasbrumjr/cloudkube-eks-terraform-pipeline-enb/actions/workflows/terraform-eks-pipeline.yml)
+[![Pipeline](https://github.com/eneiasbrumjr/cloudkube-eks-terraform-pipeline/actions/workflows/terraform-eks-pipeline.yml/badge.svg?branch=main)](https://github.com/eneiasbrumjr/cloudkube-eks-terraform-pipeline/actions/workflows/terraform-eks-pipeline.yml)
 [![Terraform](https://img.shields.io/badge/Terraform-1.11%2B-623CE4?logo=terraform)](https://developer.hashicorp.com/terraform)
 [![AWS](https://img.shields.io/badge/AWS-EKS-FF9900?logo=amazon-aws)](https://aws.amazon.com/eks/)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -150,8 +150,8 @@ The complete list of controls and limitations is in [SECURITY_POSTURE.md](docs/S
 These defaults target a new cluster. Review the [compatibility and migration notes](docs/COMPATIBILITY.md) before changing an existing environment: replacement nodes need temporary communication with the old group, and private endpoint DNS changes can affect other VPC clients. Configure remote state and an administration access path before applying. Review [network behavior and costs](docs/NETWORK_SECURITY.md): the default has no general internet egress, and private endpoints incur hourly charges.
 
 ```bash
-git clone https://github.com/eneiasbrumjr/cloudkube-eks-terraform-pipeline-enb.git
-cd cloudkube-eks-terraform-pipeline-enb/infra
+git clone https://github.com/eneiasbrumjr/cloudkube-eks-terraform-pipeline.git
+cd cloudkube-eks-terraform-pipeline/infra
 cp terraform.tfvars.example terraform.tfvars
 terraform init
 terraform plan

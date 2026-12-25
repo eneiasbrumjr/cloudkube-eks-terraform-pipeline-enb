@@ -27,8 +27,8 @@ Install Trivy separately and make it available on `PATH`; pre-commit does not in
 Recommended setup:
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/cloudkube-eks-terraform-pipeline-enb.git
-cd cloudkube-eks-terraform-pipeline-enb
+git clone https://github.com/YOUR-USERNAME/cloudkube-eks-terraform-pipeline.git
+cd cloudkube-eks-terraform-pipeline
 pre-commit install
 terraform -chdir=infra init -backend=false -input=false -lockfile=readonly
 terraform -chdir=bootstrap init -backend=false -input=false -lockfile=readonly

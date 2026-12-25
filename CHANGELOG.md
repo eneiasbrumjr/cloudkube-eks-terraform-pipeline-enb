@@ -6,6 +6,12 @@ The format is based on Keep a Changelog and this project follows Semantic Versio
 
 ## [Unreleased]
 
+### Repository rename - 2026-12-25
+
+- Renamed the repository from `cloudkube-eks-terraform-pipeline-enb` to `cloudkube-eks-terraform-pipeline`. GitHub redirects the old URLs.
+- Updated the default `github_repository`, the `Repository` tags, the expected OIDC subjects in the bootstrap tests, clone commands, badges and documentation links. Repository and owner IDs are unchanged.
+- Noted in `docs/OIDC.md` that a rename can move the repository to GitHub's immutable subject format; confirm the observed subject before configuring trust. No AWS resource exists yet, so no deployed trust policy is affected.
+
 ### README overview - 2026-12-25
 
 - Added an architecture diagram and a status table (what is validated and what is not) near the top of `README.md`.

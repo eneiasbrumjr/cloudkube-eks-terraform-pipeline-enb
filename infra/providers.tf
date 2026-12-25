@@ -28,7 +28,7 @@ provider "aws" {
         Project     = var.project_name
         Environment = var.environment
         ManagedBy   = "Terraform"
-        Repository  = "cloudkube-eks-terraform-pipeline-enb"
+        Repository  = "cloudkube-eks-terraform-pipeline"
       },
       var.additional_tags
     )

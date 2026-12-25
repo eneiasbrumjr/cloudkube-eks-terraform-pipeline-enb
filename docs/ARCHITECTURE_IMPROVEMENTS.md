@@ -375,7 +375,7 @@ resource "aws_iam_role" "github_actions_eks" {
             "token.actions.githubusercontent.com:aud" : "sts.amazonaws.com"
           }
           StringLike = {
-            "token.actions.githubusercontent.com:sub" : "repo:YOUR-ORG/cloudkube-eks-terraform-pipeline-enb:*"
+            "token.actions.githubusercontent.com:sub" : "repo:YOUR-ORG/cloudkube-eks-terraform-pipeline:*"
           }
         }
       }

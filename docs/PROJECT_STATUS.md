@@ -55,4 +55,4 @@ Effort is a relative engineering estimate, not a deployment authorization or sch
 - DNS Firewall, workload deployments, autoscaling controllers, external DNS and load-balancer controllers are separate work.
 - Bootstrap definitions are available, but their provisioning/recovery are operator-owned. CI roles have no generated EKS deployment policy; external policies and the optional permissions boundary need review.
 
-Current source: [main](https://github.com/eneiasbrumjr/cloudkube-eks-terraform-pipeline-enb/tree/main). Hosted evidence is attached to the corresponding pull request and Actions runs; [TEST_RESULTS.md](TEST_RESULTS.md) records the local evidence and limits.
+Current source: [main](https://github.com/eneiasbrumjr/cloudkube-eks-terraform-pipeline/tree/main). Hosted evidence is attached to the corresponding pull request and Actions runs; [TEST_RESULTS.md](TEST_RESULTS.md) records the local evidence and limits.

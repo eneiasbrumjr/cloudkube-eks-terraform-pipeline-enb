@@ -18,7 +18,7 @@ provider "aws" {
       Project    = var.name_prefix
       Component  = "bootstrap"
       ManagedBy  = "Terraform"
-      Repository = "cloudkube-eks-terraform-pipeline-enb"
+      Repository = "cloudkube-eks-terraform-pipeline"
     }
   }
 }
