@@ -6,6 +6,12 @@ The format is based on Keep a Changelog and this project follows Semantic Versio
 
 ## [Unreleased]
 
+### README overview - 2026-12-25
+
+- Added an architecture diagram and a status table (what is validated and what is not) near the top of `README.md`.
+- Moved the security posture, deployment notes and pipeline details verbatim into `docs/SECURITY_POSTURE.md`, `docs/DEPLOYMENT.md` and `docs/PIPELINE.md`; the README keeps a summary and links.
+- Replaced the local contributor workflow with a link to `CONTRIBUTING.md`, updated the layout tree, and turned the document list into a table that covers every file in `docs/`.
+
 ### Documentation layout - 2026-12-25
 
 - Moved ten reference documents from the repository root into `docs/` (architecture, compatibility, FinOps, network security, OIDC, project status, remote state, security audit and test results). Content is unchanged.
