@@ -2,7 +2,7 @@
 
 Reviewed **2026-10-23** for Terraform **1.12.2**. This is documentation for an existing backend; no AWS resources, credentials, IAM roles or state migration were created or verified.
 
-`infra/backend.tf` remains a **commented example**. Local validation still uses the local backend. The separate [bootstrap root](bootstrap/README.md) now defines S3/KMS resources and GitHub identities with mocked validation. Operator provisioning, live permission/locking checks and state migration remain pending; none run automatically.
+`infra/backend.tf` remains a **commented example**. Local validation still uses the local backend. The separate [bootstrap root](../bootstrap/README.md) now defines S3/KMS resources and GitHub identities with mocked validation. Operator provisioning, live permission/locking checks and state migration remain pending; none run automatically.
 
 ## Prepare the backing resources once
 

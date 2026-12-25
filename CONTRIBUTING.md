@@ -96,7 +96,7 @@ When adding a test, keep these automatic runs isolated from real provider operat
 
 The independent `bootstrap/tests` mock plans inspect S3/KMS controls, backend key separation and the actual JSON produced for OIDC trust and IAM permissions. Fixtures must supply only provider-computed identities or explicit external-provider responses; do not replace the policy under test with fixture JSON. Preserve explicit operator inputs and keep bootstrap/state migration out of the manual EKS jobs. Both roots have their own committed provider lockfile.
 
-The cloud-guard suite uses synthetic environment values and backend metadata. It checks that missing or inconsistent identity settings and unsafe backend settings stop the manual path; it makes no AWS calls. Keep its checks before credential acquisition and before plan, respectively. If changing the helper or its tests, preserve their workflow path filters. See [OIDC.md](OIDC.md) and [REMOTE_STATE.md](REMOTE_STATE.md) for the operator setup that remains outside these tests.
+The cloud-guard suite uses synthetic environment values and backend metadata. It checks that missing or inconsistent identity settings and unsafe backend settings stop the manual path; it makes no AWS calls. Keep its checks before credential acquisition and before plan, respectively. If changing the helper or its tests, preserve their workflow path filters. See [OIDC.md](docs/OIDC.md) and [REMOTE_STATE.md](docs/REMOTE_STATE.md) for the operator setup that remains outside these tests.
 
 A good pull request for this repository should:
 
@@ -113,7 +113,7 @@ A good pull request for this repository should:
 - Kubernetes discovery tags on subnets and security groups
 - Remote-state guidance
 - GitHub Actions authentication and permissions
-- Claims in `README.md`, `PROJECT_STATUS.md`, and `SECURITY_AUDIT.md`
+- Claims in `README.md`, `docs/PROJECT_STATUS.md`, and `docs/SECURITY_AUDIT.md`
 
 ## Reporting Security Issues
 

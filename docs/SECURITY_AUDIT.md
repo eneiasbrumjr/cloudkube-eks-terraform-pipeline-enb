@@ -12,7 +12,7 @@ Trust conditions combine exact audience/subject, immutable repository/owner IDs 
 
 KMS permissions require the specific key, regional S3 and workload state/lock encryption contexts. S3 Bucket Keys remain disabled to preserve those object contexts. The bucket rejects absent or different SSE-KMS/key headers; recovery uploads must use the same explicit settings. The key policy delegates IAM authorization within the configured account; account administrators retain custody.
 
-These definitions do not supply a complete EKS API policy or a permissions boundary. Policy ARN validation cannot certify policy contents, and targeted denies are not a universal escalation boundary for arbitrary external policies. Bootstrap roles start with backend-only access. Operator provisioning, GitHub protections, effective IAM evaluation, live locking/recovery, audit logging and deployment remain unverified. See [bootstrap/README.md](bootstrap/README.md), [OIDC.md](OIDC.md) and [REMOTE_STATE.md](REMOTE_STATE.md).
+These definitions do not supply a complete EKS API policy or a permissions boundary. Policy ARN validation cannot certify policy contents, and targeted denies are not a universal escalation boundary for arbitrary external policies. Bootstrap roles start with backend-only access. Operator provisioning, GitHub protections, effective IAM evaluation, live locking/recovery, audit logging and deployment remain unverified. See [bootstrap/README.md](../bootstrap/README.md), [OIDC.md](OIDC.md) and [REMOTE_STATE.md](REMOTE_STATE.md).
 
 ## Current Configuration Changes
 

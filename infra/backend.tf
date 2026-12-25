@@ -4,7 +4,7 @@
 #
 # Example only: keep this configuration commented for local, credential-free
 # validation. Remote-state resources must already exist before activating it.
-# Read ../REMOTE_STATE.md before initializing or migrating any real state.
+# Read ../docs/REMOTE_STATE.md before initializing or migrating any real state.
 #
 # Terraform 1.12.2 supports native S3 lockfiles. New setups do not need DynamoDB.
 # A one-time operator must prepare versioning, public-access blocking, HTTPS-only
@@ -27,5 +27,5 @@
 #
 # Replace every placeholder. Use the default Terraform workspace and a distinct
 # key per environment. Nothing in this file creates resources or migrates state.
-# A local partial-config alternative is documented in ../REMOTE_STATE.md; its
+# A local partial-config alternative is documented in ../docs/REMOTE_STATE.md; its
 # operator-owned file is not supplied to the current GitHub Actions runner.

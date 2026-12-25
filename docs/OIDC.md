@@ -1,6 +1,6 @@
 # GitHub Actions OIDC
 
-Reviewed: 2026-10-23. This guide describes the configuration expected by the manual cloud jobs. The separate [bootstrap root](bootstrap/README.md) defines AWS roles, OIDC trust and backend permissions, with an explicit choice to create or reuse the provider. No resources or GitHub environment protections have been provisioned. Authentication and deployment remain unverified in AWS.
+Reviewed: 2026-10-23. This guide describes the configuration expected by the manual cloud jobs. The separate [bootstrap root](../bootstrap/README.md) defines AWS roles, OIDC trust and backend permissions, with an explicit choice to create or reuse the provider. No resources or GitHub environment protections have been provisioned. Authentication and deployment remain unverified in AWS.
 
 ## Required GitHub Actions Variables
 

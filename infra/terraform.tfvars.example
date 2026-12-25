@@ -1,5 +1,5 @@
 # New-cluster example. Copy to terraform.tfvars and review before applying.
-# Existing environments require the staged migration in NETWORK_SECURITY.md.
+# Existing environments require the staged migration in docs/NETWORK_SECURITY.md.
 # No AWS resources are created by the automatic repository checks.
 
 project_name = "cloudkube-eks"
@@ -75,5 +75,5 @@ additional_tags = {
 # x USD 0.01/endpoint ENI-hour = USD 58.40, if that rate applies in your region.
 # Optional SSM adds 2 services (USD 29.20 under the same assumptions).
 # Add EKS, EC2, EBS, logs, KMS, data processing/transfer and any optional NAT.
-# The S3 gateway endpoint has no endpoint hourly charge. See FINOPS_SECURITY.md
+# The S3 gateway endpoint has no endpoint hourly charge. See docs/FINOPS_SECURITY.md
 # and https://aws.amazon.com/privatelink/pricing/ for cost assumptions.

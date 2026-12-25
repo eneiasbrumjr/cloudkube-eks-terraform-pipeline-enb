@@ -39,7 +39,7 @@ Before that execution, determine:
 1. The intended commercial AWS account and region, a globally unique bucket name, and an appropriate name prefix for roles and resource tags.
 2. Distinct workload and bootstrap state keys. Confirm that the workload key matches the intended `infra` environment; the GitHub environment label does not select a state key.
 3. Whether the GitHub OIDC provider already exists. Choose `existing` with its exact ARN or `create`; do not create a duplicate issuer or take ownership of a shared provider implicitly.
-4. The actual GitHub subject format, `legacy` or `immutable`. Neither format is selected automatically. A custom subject template requires an explicit design update. See [../OIDC.md](../OIDC.md).
+4. The actual GitHub subject format, `legacy` or `immutable`. Neither format is selected automatically. A custom subject template requires an explicit design update. See [../OIDC.md](../docs/OIDC.md).
 5. Resource API policies for plan/apply, and an optional permissions boundary, reviewed by the account operator. The defaults attach **no workload resource policy**; the generated roles initially authorize only their backend operations.
 6. GitHub `production` reviewers and deployment branch rules. This root does not configure repository settings, secrets or variables.
 
@@ -105,7 +105,7 @@ Review the migration prompt and compare the destination lineage/resources with t
 
 Use the **workload** backend output entry for `infra/backend.tf`. The current manual workflow runs `init` without `-backend-config`, so its reviewed, non-secret destination settings must be present in the versioned backend block. Credentials must stay in the temporary AWS credential chain.
 
-An existing workload needs its own deliberate migration with the correct source/destination; a new workload needs a deliberately unused key. Follow [../REMOTE_STATE.md](../REMOTE_STATE.md). Do not point an existing cluster at empty state or copy bootstrap state into the workload key.
+An existing workload needs its own deliberate migration with the correct source/destination; a new workload needs a deliberately unused key. Follow [../REMOTE_STATE.md](../docs/REMOTE_STATE.md). Do not point an existing cluster at empty state or copy bootstrap state into the workload key.
 
 Configure the four Actions variables shown by `github_actions_variables`, the actual role trust and the `production` protections. Then review and provide the separately managed resource API policies. With empty policy inputs, backend access alone is insufficient to plan or apply EKS resources.
 
@@ -118,7 +118,7 @@ The manual jobs remain limited to `infra`, `main` and an explicit operation. The
 - Key/name changes can replace protected resources or strand historical versions. Never disable/delete the encryption key while state versions still rely on it. Preserve both state histories and operator recovery access.
 - Changing `create` to `existing` is not an automatic ownership transfer for the OIDC provider. Review state ownership and every other role that uses the issuer before removing or changing its declaration.
 - Inline protection policies constrain these roles on the named resources. They are not a universal privilege-escalation boundary for arbitrary external policies. IAM creation/PassRole, service-linked roles, KMS, organization policies and the optional boundary require separate review.
-- Account-wide audit logging, archival/replication, tested disaster recovery, GitHub settings and live integration are not established by these files. See [../SECURITY_AUDIT.md](../SECURITY_AUDIT.md) and [../TEST_RESULTS.md](../TEST_RESULTS.md).
+- Account-wide audit logging, archival/replication, tested disaster recovery, GitHub settings and live integration are not established by these files. See [../SECURITY_AUDIT.md](../docs/SECURITY_AUDIT.md) and [../TEST_RESULTS.md](../docs/TEST_RESULTS.md).
 
 ## Primary references
 

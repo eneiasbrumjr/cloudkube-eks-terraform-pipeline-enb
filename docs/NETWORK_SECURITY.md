@@ -6,7 +6,7 @@ The default configuration uses a private Kubernetes API, an explicitly attached 
 
 ## Security-Group Ownership
 
-The EKS module creates its custom security groups and endpoints in [network.tf](infra/modules/eks/network.tf). The [launch template](infra/modules/eks/launch_template.tf) attaches **only `aws_security_group.eks_nodes`** to managed-node interfaces. AWS documents that EKS does not add its primary cluster SG to managed nodes when a launch template specifies custom SGs. All required node connectivity must therefore be supplied explicitly. See [EKS launch-template behavior](https://docs.aws.amazon.com/eks/latest/userguide/launch-templates.html).
+The EKS module creates its custom security groups and endpoints in [network.tf](../infra/modules/eks/network.tf). The [launch template](../infra/modules/eks/launch_template.tf) attaches **only `aws_security_group.eks_nodes`** to managed-node interfaces. AWS documents that EKS does not add its primary cluster SG to managed nodes when a launch template specifies custom SGs. All required node connectivity must therefore be supplied explicitly. See [EKS launch-template behavior](https://docs.aws.amazon.com/eks/latest/userguide/launch-templates.html).
 
 | Group | Attachment and ownership | Boundary |
 | --- | --- | --- |

@@ -44,7 +44,7 @@ bash scripts/scan-terraform.sh /tmp/cloudkube-bootstrap-results.sarif
 
 Provider RPC required local socket access outside the sandbox; AWS credentials/configuration were disabled. An initial sandbox-only bootstrap validation could not start provider RPC; the complete validation and suites subsequently passed with that local restriction lifted. TFLint and the full pre-commit suite were not rerun. Hosted PR and post-merge evidence is recorded in the associated pull request and Actions runs.
 
-**No AWS authentication, real cloud plan/apply, provisioning, state migration, recovery or deployment was performed.** Mock tests check configuration and generated policy structure, not AWS authorization or service behavior. Operator permissions, external policy contents, actual OIDC subjects, GitHub protections, bucket/key ownership, encryption and live locking/recovery still require validation before use. Bootstrap has backend-only role permissions by default and starts with local state. See [bootstrap/README.md](bootstrap/README.md).
+**No AWS authentication, real cloud plan/apply, provisioning, state migration, recovery or deployment was performed.** Mock tests check configuration and generated policy structure, not AWS authorization or service behavior. Operator permissions, external policy contents, actual OIDC subjects, GitHub protections, bucket/key ownership, encryption and live locking/recovery still require validation before use. Bootstrap has backend-only role permissions by default and starts with local state. See [bootstrap/README.md](../bootstrap/README.md).
 
 ## State and OIDC maintenance - 2026-10-23
 

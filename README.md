@@ -1,5 +1,6 @@
 # CloudKube EKS Terraform Pipeline
 
+[![Pipeline](https://github.com/eneiasbrumjr/cloudkube-eks-terraform-pipeline-enb/actions/workflows/terraform-eks-pipeline.yml/badge.svg?branch=main)](https://github.com/eneiasbrumjr/cloudkube-eks-terraform-pipeline-enb/actions/workflows/terraform-eks-pipeline.yml)
 [![Terraform](https://img.shields.io/badge/Terraform-1.11%2B-623CE4?logo=terraform)](https://developer.hashicorp.com/terraform)
 [![AWS](https://img.shields.io/badge/AWS-EKS-FF9900?logo=amazon-aws)](https://aws.amazon.com/eks/)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -52,7 +53,7 @@ Implemented in code:
 Important limitations:
 
 - Administration of the private API requires VPC-connected routing, DNS, authorized Kubernetes credentials, and security-group rules allowing HTTPS from the administration host or network. This repository does not provision that access path.
-- EKS still creates a primary security group on its control-plane interfaces, whose rules this module does not manage. It is excluded from the node launch template. Restricting the custom control-plane group does not remove permissions from that EKS-managed group. See [NETWORK_SECURITY.md](NETWORK_SECURITY.md) for the exact ownership boundary and traffic matrix.
+- EKS still creates a primary security group on its control-plane interfaces, whose rules this module does not manage. It is excluded from the node launch template. Restricting the custom control-plane group does not remove permissions from that EKS-managed group. See [NETWORK_SECURITY.md](docs/NETWORK_SECURITY.md) for the exact ownership boundary and traffic matrix.
 - Interface endpoint policies retain AWS defaults; IAM must still authorize API calls. The S3 gateway policy allows only ECR layer reads and explicitly configured additional bucket reads, and affects every client of the associated private route tables.
 - Internal node-to-node traffic is allowed. Workload segmentation and Route 53 Resolver DNS Firewall are separate controls.
 - The repository does not create workload IAM roles beyond the EBS CSI driver role.
@@ -97,7 +98,7 @@ Important limitations:
 
 ## Quick Start
 
-These defaults target a new cluster. Review the [compatibility and migration notes](COMPATIBILITY.md) before changing an existing environment: replacement nodes need temporary communication with the old group, and private endpoint DNS changes can affect other VPC clients. Configure remote state and an administration access path before applying. Review [network behavior and costs](NETWORK_SECURITY.md): the default has no general internet egress, and private endpoints incur hourly charges.
+These defaults target a new cluster. Review the [compatibility and migration notes](docs/COMPATIBILITY.md) before changing an existing environment: replacement nodes need temporary communication with the old group, and private endpoint DNS changes can affect other VPC clients. Configure remote state and an administration access path before applying. Review [network behavior and costs](docs/NETWORK_SECURITY.md): the default has no general internet egress, and private endpoints incur hourly charges.
 
 ```bash
 git clone https://github.com/eneiasbrumjr/cloudkube-eks-terraform-pipeline-enb.git
@@ -119,15 +120,15 @@ kubectl get nodes
 
 ## Deployment Notes
 
-- The root module defaults to Kubernetes `1.36`, reviewed against the AWS support calendar on 2026-10-23. The managed node group explicitly uses `AL2023_x86_64_STANDARD`; select compatible x86_64 instance types. See [COMPATIBILITY.md](COMPATIBILITY.md) for support dates, provider evidence, and existing-cluster migration limits.
+- The root module defaults to Kubernetes `1.36`, reviewed against the AWS support calendar on 2026-10-23. The managed node group explicitly uses `AL2023_x86_64_STANDARD`; select compatible x86_64 instance types. See [COMPATIBILITY.md](docs/COMPATIBILITY.md) for support dates, provider evidence, and existing-cluster migration limits.
 - The EKS control plane is attached to private subnets only.
 - The managed node group also uses private subnets only.
 - Public subnets retain their internet-gateway route and load-balancer discovery tags. No NAT or Elastic IP is created by default.
 - Four interface services are provisioned in every private subnet/AZ, plus an S3 gateway endpoint. Use regional private ECR images; public registries and first-time pull-through cache downloads need additional reviewed connectivity.
 - To allow a required external HTTPS destination, set both `enable_nat_gateway = true` and explicit `eks_external_https_cidrs`. NAT does not bypass security-group or S3 endpoint policy restrictions.
-- `eks_enable_ssm` adds SSM/SSM Messages endpoints and the node IAM attachment. Extra endpoints, private API administration sources, webhook ports and S3 object-read buckets are explicit inputs. See [NETWORK_SECURITY.md](NETWORK_SECURITY.md).
-- For production use, prepare remote state and identity first through the reviewed [bootstrap runbook](bootstrap/README.md) or equivalent existing resources. Then configure the commented backend in `infra/backend.tf`; [REMOTE_STATE.md](REMOTE_STATE.md) covers migration and recovery.
-- Review `infra/terraform.tfvars.example` before first apply. The interface-endpoint hourly component alone is approximately USD 58.40 for four services, two AZs and 730 hours if the regional rate is USD 0.01 per endpoint ENI-hour. This excludes EKS, nodes, storage, data processing and other services; see [FINOPS_SECURITY.md](FINOPS_SECURITY.md).
+- `eks_enable_ssm` adds SSM/SSM Messages endpoints and the node IAM attachment. Extra endpoints, private API administration sources, webhook ports and S3 object-read buckets are explicit inputs. See [NETWORK_SECURITY.md](docs/NETWORK_SECURITY.md).
+- For production use, prepare remote state and identity first through the reviewed [bootstrap runbook](bootstrap/README.md) or equivalent existing resources. Then configure the commented backend in `infra/backend.tf`; [REMOTE_STATE.md](docs/REMOTE_STATE.md) covers migration and recovery.
+- Review `infra/terraform.tfvars.example` before first apply. The interface-endpoint hourly component alone is approximately USD 58.40 for four services, two AZs and 730 hours if the regional rate is USD 0.01 per endpoint ENI-hour. This excludes EKS, nodes, storage, data processing and other services; see [FINOPS_SECURITY.md](docs/FINOPS_SECURITY.md).
 
 ## CI/CD
 
@@ -156,7 +157,7 @@ A push or pull request never starts a cloud plan or apply. Test runs explicitly 
 
 Before selecting `plan` or `apply` in **Actions > Terraform EKS Pipeline > Run workflow**:
 
-1. Prepare the S3 bucket and encryption key using the separate [bootstrap](bootstrap/README.md) or reviewed existing resources, then activate the complete backend configuration in `infra/backend.tf`. Require `encrypt = true`, `use_lockfile = true`, the correct KMS key and `allowed_account_ids`; see [REMOTE_STATE.md](REMOTE_STATE.md).
+1. Prepare the S3 bucket and encryption key using the separate [bootstrap](bootstrap/README.md) or reviewed existing resources, then activate the complete backend configuration in `infra/backend.tf`. Require `encrypt = true`, `use_lockfile = true`, the correct KMS key and `allowed_account_ids`; see [REMOTE_STATE.md](docs/REMOTE_STATE.md).
 2. Prepare separate AWS IAM roles for plan and apply, review their permissions and exact OIDC trust, and configure the variables listed below. Review Terraform inputs for the same account, region and state key.
 3. Select `main` and the intended operation. Other branches run the local checks but skip cloud jobs.
 4. Configure required reviewers and deployment branch restrictions for the `production` environment before using `apply`. Merely naming that environment in YAML does not create those protections. Its approval precedes the plan generated inside the apply job; it is not approval of that exact saved plan.
@@ -174,9 +175,9 @@ Authentication is **OpenID Connect (OIDC) only**. Configure these GitHub Actions
 
 Set repository variables so both jobs can validate the role pair. Review any `production` environment overrides against the same account and role contract. The provider receives `TF_VAR_aws_region` from the selected region. The credentials action is pinned by commit and checks the assumed account. Existing `AWS_ROLE_ARN`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` and secret-scoped `AWS_REGION` settings are no longer consumed by these jobs.
 
-Only manual cloud jobs request an OIDC token. The bootstrap defines the AWS OIDC provider, role trust and backend permissions; account-specific resource policies and GitHub settings still need operator review. [OIDC.md](OIDC.md) documents exact subjects, repository IDs and branch/environment conditions. No bootstrap resources have been provisioned or AWS deployment validated by this repository work.
+Only manual cloud jobs request an OIDC token. The bootstrap defines the AWS OIDC provider, role trust and backend permissions; account-specific resource policies and GitHub settings still need operator review. [OIDC.md](docs/OIDC.md) documents exact subjects, repository IDs and branch/environment conditions. No bootstrap resources have been provisioned or AWS deployment validated by this repository work.
 
-See [TEST_RESULTS.md](TEST_RESULTS.md) for executed checks and their limits.
+See [TEST_RESULTS.md](docs/TEST_RESULTS.md) for executed checks and their limits.
 
 ## Local Contributor Workflow
 
@@ -220,14 +221,14 @@ What it does provide is a solid, reviewable EKS infrastructure baseline that can
 ## Additional Docs
 
 - [CONTRIBUTING.md](CONTRIBUTING.md)
-- [SECURITY_AUDIT.md](SECURITY_AUDIT.md)
-- [NETWORK_SECURITY.md](NETWORK_SECURITY.md)
-- [FINOPS_SECURITY.md](FINOPS_SECURITY.md)
-- [COMPATIBILITY.md](COMPATIBILITY.md)
-- [REMOTE_STATE.md](REMOTE_STATE.md)
-- [OIDC.md](OIDC.md)
+- [SECURITY_AUDIT.md](docs/SECURITY_AUDIT.md)
+- [NETWORK_SECURITY.md](docs/NETWORK_SECURITY.md)
+- [FINOPS_SECURITY.md](docs/FINOPS_SECURITY.md)
+- [COMPATIBILITY.md](docs/COMPATIBILITY.md)
+- [REMOTE_STATE.md](docs/REMOTE_STATE.md)
+- [OIDC.md](docs/OIDC.md)
 - [Bootstrap runbook](bootstrap/README.md)
-- [PROJECT_STATUS.md](PROJECT_STATUS.md)
+- [PROJECT_STATUS.md](docs/PROJECT_STATUS.md)
 - [CHANGELOG.md](CHANGELOG.md)
 
 ## License
