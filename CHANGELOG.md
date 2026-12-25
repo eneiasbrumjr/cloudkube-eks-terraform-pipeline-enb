@@ -6,6 +6,11 @@ The format is based on Keep a Changelog and this project follows Semantic Versio
 
 ## [Unreleased]
 
+### Documentation layout - 2026-12-25
+
+- Moved ten reference documents from the repository root into `docs/` (architecture, compatibility, FinOps, network security, OIDC, project status, remote state, security audit and test results). Content is unchanged.
+- Updated links and file mentions in `README.md`, `CONTRIBUTING.md`, `bootstrap/README.md`, Terraform comments and the cloud-configuration guard messages. `README.md`, `CHANGELOG.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md` and `LICENSE` stay at the root.
+
 ### Remote-state and GitHub identity bootstrap - 2026-10-23
 
 - Added an independent operator-run Terraform root with a private, versioned S3 state bucket, customer-managed rotating KMS key, ownership/public-access controls, and HTTPS/exact-KMS upload policies.

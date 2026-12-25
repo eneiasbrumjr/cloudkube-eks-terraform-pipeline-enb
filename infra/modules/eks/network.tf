@@ -1,6 +1,6 @@
 # The custom control-plane SG supplements, rather than replaces, the SG created
 # by EKS. The launch template attaches ONLY eks_nodes to managed node interfaces.
-# See NETWORK_SECURITY.md for this ownership boundary and migration requirements.
+# See docs/NETWORK_SECURITY.md for this ownership boundary and migration requirements.
 locals {
   interface_endpoint_services = setunion(
     toset(["ec2", "ecr.api", "ecr.dkr", "sts"]),

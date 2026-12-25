@@ -49,10 +49,10 @@ def check_backend(metadata, settings):
     # https://github.com/hashicorp/terraform/blob/v1.12.2/internal/command/workdir/backend_state.go
     # S3 schema: internal/backend/remote-state/s3/backend.go at the same version.
     if not isinstance(metadata, dict) or type(metadata.get("version")) is not int or metadata["version"] != 3:
-        raise ValueError("Expected Terraform backend metadata format 3; review REMOTE_STATE.md.")
+        raise ValueError("Expected Terraform backend metadata format 3; review docs/REMOTE_STATE.md.")
     backend = metadata.get("backend")
     if not isinstance(backend, dict) or backend.get("type") != "s3":
-        raise ValueError("Cloud operations require an initialized S3 backend; review REMOTE_STATE.md.")
+        raise ValueError("Cloud operations require an initialized S3 backend; review docs/REMOTE_STATE.md.")
     config = backend.get("config")
     if not isinstance(config, dict):
         raise ValueError("Initialized S3 backend configuration is missing.")
