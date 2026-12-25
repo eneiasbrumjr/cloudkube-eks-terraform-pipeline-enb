@@ -12,7 +12,7 @@ This repository is intended as a credible starting point for an EKS foundation, 
 ## Architecture
 
 ```mermaid
-flowchart LR
+flowchart TB
   subgraph GH["GitHub Actions"]
     CI["Format, validate, mocked tests, Trivy<br/>no AWS credentials"]
     MAN["Manual plan / apply<br/>main branch only"]
