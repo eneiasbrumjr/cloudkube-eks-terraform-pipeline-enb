@@ -44,7 +44,7 @@ run "legacy_trust_and_backend_only_defaults" {
   assert {
     condition = jsondecode(aws_iam_role.github["plan"].assume_role_policy).Statement[0].Condition.StringEquals == {
       "token.actions.githubusercontent.com:aud"                 = "sts.amazonaws.com"
-      "token.actions.githubusercontent.com:sub"                 = "repo:eneiasbrumjr/cloudkube-eks-terraform-pipeline-enb:ref:refs/heads/main"
+      "token.actions.githubusercontent.com:sub"                 = "repo:eneiasbrumjr/cloudkube-eks-terraform-pipeline:ref:refs/heads/main"
       "token.actions.githubusercontent.com:ref"                 = "refs/heads/main"
       "token.actions.githubusercontent.com:repository_id"       = "1016370567"
       "token.actions.githubusercontent.com:repository_owner_id" = "57417495"
@@ -54,7 +54,7 @@ run "legacy_trust_and_backend_only_defaults" {
   assert {
     condition = jsondecode(aws_iam_role.github["apply"].assume_role_policy).Statement[0].Condition.StringEquals == {
       "token.actions.githubusercontent.com:aud"                 = "sts.amazonaws.com"
-      "token.actions.githubusercontent.com:sub"                 = "repo:eneiasbrumjr/cloudkube-eks-terraform-pipeline-enb:environment:production"
+      "token.actions.githubusercontent.com:sub"                 = "repo:eneiasbrumjr/cloudkube-eks-terraform-pipeline:environment:production"
       "token.actions.githubusercontent.com:ref"                 = "refs/heads/main"
       "token.actions.githubusercontent.com:repository_id"       = "1016370567"
       "token.actions.githubusercontent.com:repository_owner_id" = "57417495"
@@ -195,8 +195,8 @@ run "immutable_subject_and_existing_provider" {
     condition = (
       length(aws_iam_openid_connect_provider.github) == 0 &&
       length(data.aws_iam_openid_connect_provider.github_existing) == 1 &&
-      jsondecode(aws_iam_role.github["plan"].assume_role_policy).Statement[0].Condition.StringEquals["token.actions.githubusercontent.com:sub"] == "repo:eneiasbrumjr@57417495/cloudkube-eks-terraform-pipeline-enb@1016370567:ref:refs/heads/main" &&
-      jsondecode(aws_iam_role.github["apply"].assume_role_policy).Statement[0].Condition.StringEquals["token.actions.githubusercontent.com:sub"] == "repo:eneiasbrumjr@57417495/cloudkube-eks-terraform-pipeline-enb@1016370567:environment:production"
+      jsondecode(aws_iam_role.github["plan"].assume_role_policy).Statement[0].Condition.StringEquals["token.actions.githubusercontent.com:sub"] == "repo:eneiasbrumjr@57417495/cloudkube-eks-terraform-pipeline@1016370567:ref:refs/heads/main" &&
+      jsondecode(aws_iam_role.github["apply"].assume_role_policy).Statement[0].Condition.StringEquals["token.actions.githubusercontent.com:sub"] == "repo:eneiasbrumjr@57417495/cloudkube-eks-terraform-pipeline@1016370567:environment:production"
     )
     error_message = "Existing mode must reuse only the declared provider and immutable subjects must retain both IDs and their job contexts."
   }

@@ -242,7 +242,7 @@ The scanner and documentation commands ran in temporary copies or with temporary
 
 ### GitHub-hosted validation
 
-[Run #12](https://github.com/eneiasbrumjr/cloudkube-eks-terraform-pipeline-enb/actions/runs/40020683358) completed successfully on 2026-10-23 for [PR #5](https://github.com/eneiasbrumjr/cloudkube-eks-terraform-pipeline-enb/pull/5), at head commit `8ee0c083924d7db2af9e6f740898d1625bde84be`.
+[Run #12](https://github.com/eneiasbrumjr/cloudkube-eks-terraform-pipeline/actions/runs/40020683358) completed successfully on 2026-10-23 for [PR #5](https://github.com/eneiasbrumjr/cloudkube-eks-terraform-pipeline/pull/5), at head commit `8ee0c083924d7db2af9e6f740898d1625bde84be`.
 
 - Terraform Format & Validate: passed, including backend-free initialization with the readonly lockfile.
 - Security Report (Advisory): passed, including report validation and artifact upload.

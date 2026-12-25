@@ -19,16 +19,16 @@ Both role ARNs must belong to `AWS_ACCOUNT_ID`. The workflow uses OIDC only; it 
 
 The GitHub provider must use `https://token.actions.githubusercontent.com` with audience `sts.amazonaws.com`. Replace `<AWS_ACCOUNT_ID>` and each `<OBSERVED_..._SUB>` below with verified values; do not deploy the placeholders or replace them with wildcards.
 
-For this repository, the immutable IDs are `repository_id = 1016370567` and `repository_owner_id = 57417495`, obtained from the [repository metadata](https://api.github.com/repos/eneiasbrumjr/cloudkube-eks-terraform-pipeline-enb). A fork or transfer needs its own reviewed identity settings.
+For this repository, the immutable IDs are `repository_id = 1016370567` and `repository_owner_id = 57417495`, obtained from the [repository metadata](https://api.github.com/repos/eneiasbrumjr/cloudkube-eks-terraform-pipeline). A fork or transfer needs its own reviewed identity settings.
 
 The historical subject format would be:
 
 | Job | Expected legacy `sub` |
 | --- | --- |
-| Plan, no environment | `repo:eneiasbrumjr/cloudkube-eks-terraform-pipeline-enb:ref:refs/heads/main` |
-| Apply, `production` | `repo:eneiasbrumjr/cloudkube-eks-terraform-pipeline-enb:environment:production` |
+| Plan, no environment | `repo:eneiasbrumjr/cloudkube-eks-terraform-pipeline:ref:refs/heads/main` |
+| Apply, `production` | `repo:eneiasbrumjr/cloudkube-eks-terraform-pipeline:environment:production` |
 
-Confirm the actual subject setting/claim before use. GitHub now documents an immutable format for repositories created after 2026-07-15, renames/transfers after that date, and opt-ins. Its repository prefix here would be `repo:eneiasbrumjr@57417495/cloudkube-eks-terraform-pipeline-enb@1016370567`, followed by the corresponding `:ref:refs/heads/main` or `:environment:production` suffix. A custom subject template can change the format further. This repository predates that rollout, but its creation date alone does not prove its current subject setting. See [GitHub subject formats](https://docs.github.com/en/actions/reference/security/oidc#immutable-subject-claims). Inspect claim metadata without exposing a complete token.
+Confirm the actual subject setting/claim before use. GitHub now documents an immutable format for repositories created after 2026-07-15, renames/transfers after that date, and opt-ins. Its repository prefix here would be `repo:eneiasbrumjr@57417495/cloudkube-eks-terraform-pipeline@1016370567`, followed by the corresponding `:ref:refs/heads/main` or `:environment:production` suffix. A custom subject template can change the format further. This repository was created before that rollout and was renamed afterwards, dropping the `-enb` suffix, so the rename rule may apply. Neither fact proves its current subject setting. See [GitHub subject formats](https://docs.github.com/en/actions/reference/security/oidc#immutable-subject-claims). Inspect claim metadata without exposing a complete token.
 
 ## Plan Role: Exact Repository and Main Branch
 

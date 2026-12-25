@@ -36,7 +36,7 @@ variable "github_subject_format" {
 variable "github_repository" {
   description = "Exact owner/repository trusted by both roles. Defaults identify this repository; forks/transfers require reviewed values and IDs."
   type        = string
-  default     = "eneiasbrumjr/cloudkube-eks-terraform-pipeline-enb"
+  default     = "eneiasbrumjr/cloudkube-eks-terraform-pipeline"
   nullable    = false
 
   validation {
@@ -46,7 +46,7 @@ variable "github_repository" {
 }
 
 variable "github_repository_id" {
-  description = "Confirmed immutable repository ID; the default belongs to eneiasbrumjr/cloudkube-eks-terraform-pipeline-enb."
+  description = "Confirmed immutable repository ID; the default belongs to eneiasbrumjr/cloudkube-eks-terraform-pipeline."
   type        = string
   default     = "1016370567"
   nullable    = false
